@@ -1,0 +1,368 @@
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --text: #1A1A18;
+  --muted: #7A7A72;
+  --border: #E8E8E2;
+  --accent: #C84B31;
+  --accent-light: #FDF0ED;
+  --tag-bg: #F2F2EE;
+  --amber: #B45309;
+  --amber-bg: #FEF3E2;
+  --green: #2D6A4F;
+  --green-bg: #EDF7F2;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--text);
+  color: #fff;
+  padding: 1.5rem 1.25rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 99px;
+  color: rgba(255,255,255,0.8);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  padding: 5px 12px 5px 8px;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.18); }
+.back-btn svg { width: 14px; height: 14px; }
+
+.header-text { flex: 1; min-width: 0; }
+
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-subtitle {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-badge {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── FILTER STRIP ── */
+.filter-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-top: 1rem;
+  padding-bottom: 2px;
+}
+.filter-strip::-webkit-scrollbar { display: none; }
+
+.filter-pill {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 99px;
+  padding: 5px 13px;
+  font-size: 0.76rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-pill:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── MAIN ── */
+main { padding: 1.25rem; max-width: 600px; margin: 0 auto; }
+
+/* ── HOME: EPISODE CARDS ── */
+.home-intro {
+  padding: 1rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.season-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.5rem 0 0.875rem;
+}
+.season-label span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.season-line { flex: 1; height: 1px; background: var(--border); }
+
+.episode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.episode-card:active { transform: scale(0.985); }
+.episode-card:hover { border-color: #ccc; }
+
+.ep-number {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ep-s {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  line-height: 1;
+}
+.ep-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ep-info { flex: 1; min-width: 0; }
+
+.ep-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.ep-meta {
+  font-size: 0.71rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ep-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); display: inline-block; }
+
+.ep-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.ep-tag {
+  font-size: 0.64rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--tag-bg);
+  color: var(--muted);
+}
+
+.ep-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+
+/* ── EPISODE PAGE: RECIPE CARDS ── */
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.recipe-card:active { transform: scale(0.985); }
+
+.card-body { padding: 1rem 1.1rem 0.875rem; }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-emoji { font-size: 1.6rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+
+.card-contestant {
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.tag { font-size: 0.67rem; padding: 3px 9px; border-radius: 99px; }
+.tag-default  { background: var(--tag-bg); color: var(--muted); }
+.tag-carb     { background: var(--amber-bg); color: var(--amber); }
+.tag-top      { background: var(--green-bg); color: var(--green); font-weight: 500; }
+
+.expand-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.expand-arrow { transition: transform 0.2s; display: inline-block; font-size: 0.7rem; }
+.recipe-card.expanded .expand-arrow { transform: rotate(180deg); }
+
+/* ── RECIPE DETAIL ── */
+.card-detail {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.1rem 1.25rem;
+  animation: slideDown 0.2s ease;
+}
+.card-detail.open { display: block; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-label {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 1.1rem 0 7px;
+}
+.section-label:first-child { margin-top: 0; }
+
+.ingredients-list { list-style: none; }
+.ingredients-list li {
+  font-size: 0.875rem;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.45;
+}
+.ingredients-list li:last-child { border-bottom: none; }
+
+.steps-list { list-style: none; counter-reset: step; }
+.steps-list li {
+  counter-increment: step;
+  font-size: 0.875rem;
+  padding: 8px 0 8px 2.25rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  line-height: 1.6;
+}
+.steps-list li:last-child { border-bottom: none; }
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 9px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.67rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plating-box {
+  background: var(--green-bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.855rem;
+  line-height: 1.7;
+  color: #1A3C2B;
+}
+.plating-box strong {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}

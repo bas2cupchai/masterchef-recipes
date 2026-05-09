@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S18 E9 — Quick Carb Challenge · MasterChef AU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-btn" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Episodes
+    </a>
+    <div class="header-text">
+      <div class="site-title">Season 18 · Episode 9</div>
+      <div class="site-subtitle">36-Minute Quick Carb Challenge</div>
+    </div>
+    <div class="header-badge" id="recipeBadge">16 recipes</div>
+  </div>
+  <div class="filter-strip" id="filterStrip"></div>
+</header>
+
+<main id="recipeGrid"></main>
+
+<footer>Made with ☕ · MasterChef Australia Recipes</footer>
+
+<script>
+const RECIPES = [
+  {
+    id: 'annabelle',
+    contestant: 'Annabelle',
+    dish: 'Pan-Fried Barramundi with Sri Lankan Sambal & Pilaf Rice',
+    emoji: '🐟',
+    tags: ['seafood'],
+    carb: 'Pilaf Rice',
+    verdict: 'top',
+    ingredients: [
+      '2 barramundi fillets, skin-on',
+      '1 cup long-grain rice',
+      '1 onion, sliced',
+      '2 garlic cloves, skin on',
+      '½ cup white wine',
+      '1½ cups chicken or veg stock',
+      '½ cup coconut flakes, toasted',
+      '1 lemongrass stalk, white part only, finely sliced',
+      '1-inch ginger, grated',
+      '1 red chili, finely chopped',
+      '1 tbsp lime juice',
+      '1 tsp fish sauce',
+      '1 tsp palm sugar',
+      'Salt, pepper, neutral oil',
+    ],
+    steps: [
+      'Sauté sliced onion and garlic in oil 1–2 min. Add rice, stir to coat.',
+      'Deglaze with white wine, boil 2 min. Add stock, cover, bring to boil, then bake at 200°C for 10 min. Rest covered 5 min and fluff.',
+      'Dry-toast coconut until golden. Blend lemongrass, ginger, garlic, and chili into a paste. Mix with toasted coconut, lime juice, fish sauce, and palm sugar.',
+      'Pat barramundi dry, season well. Fry skin-side down in hot oil 3–4 min until crispy. Flip, cook 2–3 min more until flesh flakes.',
+      'Plate rice, lay fish on top, spoon sambal over generously.',
+    ],
+    plating: 'Mound rice slightly off-center on the plate. Rest the fish at an angle skin-side up so the crispy skin stays dry. Spoon sambal over and around the fish — not on top of the skin. Add a wedge of lime and a few fresh cilantro leaves. A thin drizzle of coconut milk around the plate adds a clean, restaurant-style finish.',
+  },
+  {
+    id: 'pat',
+    contestant: 'Pat',
+    dish: 'Pan-Fried Squid with Pudda Sauce & Garlic Parmesan Flatbread',
+    emoji: '🦑',
+    tags: ['seafood'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '300g squid, cleaned and scored in diamond pattern',
+      '1 tsp smoked paprika',
+      '1 tbsp lemon juice',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '2 garlic cloves, minced',
+      '¼ cup grated parmesan',
+      '1 onion, finely chopped',
+      '1 cup coconut milk',
+      '1 tbsp tamarind paste',
+      '1 tsp turmeric',
+      '1 tsp cumin',
+      '1 tsp chili flakes',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, half the garlic, and salt. Knead lightly, rest 5 min. Roll thin.',
+      'Cook flatbread in hot oiled pan 1–2 min per side. Brush with oil, scatter parmesan, return 30 sec to melt.',
+      'Sauté onion and remaining garlic. Add turmeric, cumin, and chili, toast 30 sec. Pour in coconut milk and tamarind. Simmer 5–7 min.',
+      'Toss squid with oil, paprika, salt, pepper. Cook in a very hot dry pan 1–2 min total — no longer.',
+      'Spoon sauce onto plate, tumble squid on top, add flatbread alongside.',
+    ],
+    plating: 'Pour pudda sauce as a wide swoosh across the plate. Stack squid loosely on top so the scored diamond pattern is visible. Tear flatbread in half and lean one piece against the squid. Scatter pomegranate seeds and fresh cilantro leaves for color — the deep orange sauce, white squid, and ruby seeds make this very photogenic.',
+  },
+  {
+    id: 'aliona',
+    contestant: 'Aliona',
+    dish: 'White Bean & Cabanero Soup with Feta & Potato Latkes',
+    emoji: '🥣',
+    tags: ['veg'],
+    carb: 'Potato Latkes',
+    verdict: 'good',
+    ingredients: [
+      '1 can white beans, drained and rinsed',
+      '1 cabanero or red bell pepper, diced',
+      '1 onion, diced',
+      '2 garlic cloves, minced',
+      '1 tsp smoked paprika',
+      '500ml vegetable stock',
+      '50g feta, crumbled',
+      '2 large potatoes, grated',
+      '1 small onion, grated (for latkes)',
+      '1 egg',
+      '2 tbsp breadcrumbs',
+      '1 tbsp plain flour',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Grate potatoes and onion into a cloth — wring out all moisture firmly. This is the key to crispy latkes.',
+      'Mix with egg, breadcrumbs, flour, salt, and pepper. Fry spoonfuls in hot oil 2–3 min per side until deep golden. Drain.',
+      'Sauté onion, garlic, and cabanero in olive oil until soft and lightly caramelized, about 5 min.',
+      'Add beans, smoked paprika, and stock. Simmer 10 min. Partially blend — keep it chunky.',
+      'Season well and ladle into bowls.',
+    ],
+    plating: 'Ladle soup into a wide shallow bowl so the surface is visible. Stack 2–3 latkes leaning against each other in the center — like a little tower rising from the soup. Crumble feta generously over everything. A drizzle of olive oil and a pinch of smoked paprika on the surface gives it a finished, warm look.',
+  },
+  {
+    id: 'casper',
+    contestant: 'Casper',
+    dish: 'Spicy Baked Pasta with Garlic Flatbread',
+    emoji: '🍝',
+    tags: ['veg'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '200g penne or rigatoni',
+      '1 cup tomato passata',
+      '1 onion, diced',
+      '2 garlic cloves, minced (plus extra for flatbread)',
+      '1 tsp chili flakes',
+      '1 tsp cumin',
+      '½ cup grated mozzarella or cheddar',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      'Olive oil, salt, pepper',
+    ],
+    steps: [
+      'Cook pasta in salted boiling water until just al dente. Drain, reserve a splash of pasta water.',
+      'Sauté onion and garlic in olive oil. Add passata, chili flakes, and cumin. Simmer 5 min.',
+      'Toss pasta through sauce. Transfer to a small baking dish. Top generously with cheese.',
+      'Broil on high 3–5 min until cheese is bubbly and spotted brown.',
+      'Mix flour, yogurt, extra garlic, and salt. Roll out, cook in a dry hot pan 1–2 min per side.',
+    ],
+    plating: 'Serve pasta directly in the baking dish for a rustic look — keep the golden cheesy crust facing up and untouched. Tear flatbread and lean pieces against the dish or drape over the rim. A few fresh basil leaves, extra chili flakes, and a thin thread of olive oil around the edge completes it.',
+  },
+  {
+    id: 'jackie',
+    contestant: 'Jackie',
+    dish: 'Sesame Peanut Noodles with Crispy Pork',
+    emoji: '🍜',
+    tags: ['meat'],
+    carb: 'Hand-Made Rice Noodles',
+    verdict: 'good',
+    ingredients: [
+      '200g pork belly or shoulder, thinly sliced',
+      '1 tbsp cornstarch',
+      '1 tbsp soy sauce',
+      '1 tsp five-spice powder',
+      '100g rice flour',
+      '50g tapioca flour',
+      '½ cup boiling water',
+      '1 tbsp neutral oil',
+      '2 tbsp peanut butter',
+      '1 tbsp soy sauce (sauce)',
+      '1 tbsp honey',
+      '1 tsp sesame oil',
+      '1 tsp rice vinegar',
+      '1 tsp chili flakes',
+      'Spring onions, crushed peanuts, sesame seeds to serve',
+    ],
+    steps: [
+      'Mix rice flour, tapioca flour, salt, and oil. Pour in boiling water, mix, knead smooth. Roll into a log, cut into strips.',
+      'Drop strips into boiling salted water. Cook 2–3 min until they float. Drain, toss in a little sesame oil.',
+      'Marinate pork in soy sauce and five-spice 5 min. Dredge in cornstarch. Pan-fry 3–4 min until deeply crispy.',
+      'Whisk peanut butter, soy, honey, sesame oil, rice vinegar, and chili. Thin with warm water until pourable.',
+      'Toss warm noodles through sauce. Pile into bowl. Top with crispy pork.',
+    ],
+    plating: 'Twirl noodles into a tight nest using tongs and set in the center of a deep bowl. Shingle crispy pork slices on top, overlapping slightly. Pour extra sauce around the noodles at the base. Scatter sliced spring onions, crushed peanuts, and sesame seeds over everything. A wedge of lime on the side and a small red chili on top adds height and color.',
+  },
+  {
+    id: 'luke',
+    contestant: 'Luke',
+    dish: 'Latkes with Romesco, Tahini Yogurt, Chimichurri & Pomegranate',
+    emoji: '🥔',
+    tags: ['veg'],
+    carb: 'Potato Latkes',
+    verdict: 'good',
+    ingredients: [
+      '2 large potatoes, grated',
+      '1 small onion, grated',
+      '1 egg',
+      '2 tbsp breadcrumbs',
+      '1 red bell pepper, roasted and peeled',
+      '¼ cup almonds, toasted',
+      '1 garlic clove',
+      '1 tbsp tomato paste',
+      '1 tsp smoked paprika',
+      '3 tbsp red wine vinegar',
+      '½ cup Greek yogurt',
+      '1 tbsp tahini',
+      '1 tsp lemon juice',
+      '1 cup flat-leaf parsley',
+      '¼ cup olive oil',
+      '½ tsp chili flakes',
+      '¼ cup pomegranate seeds',
+      '¼ cup pine nuts, toasted',
+      'Salt, pepper',
+    ],
+    steps: [
+      'Grate potatoes and onion, squeeze out all moisture firmly. Combine with egg, breadcrumbs, salt, and pepper.',
+      'Fry spoonfuls in hot oil 2–3 min per side until golden and crispy. Drain on paper towel.',
+      'Blend roasted pepper, almonds, garlic, tomato paste, smoked paprika, 1 tbsp oil, and 1 tbsp vinegar into romesco.',
+      'Whisk yogurt, tahini, lemon juice, and salt into tahini yogurt. Pulse parsley, garlic, remaining vinegar, olive oil, and chili for chimichurri.',
+      'Arrange latkes, then apply all three sauces.',
+    ],
+    plating: 'Smear romesco in a wide arc across the plate. Dot tahini yogurt in three spots around the plate. Stack 3 latkes slightly overlapping on top of the sauces. Drizzle chimichurri over the latkes and let it run down. Scatter pomegranate seeds and toasted pine nuts across the whole plate. All three sauce colors — red, white, green — should be visible around the latkes.',
+  },
+  {
+    id: 'petro',
+    contestant: 'Petro',
+    dish: 'Prawn Molly with Spiced Flatbread',
+    emoji: '🍤',
+    tags: ['seafood'],
+    carb: 'Spiced Yogurt Flatbread',
+    verdict: 'top',
+    ingredients: [
+      '300g prawns, peeled and deveined',
+      '1 onion, thinly sliced',
+      '2 garlic cloves, minced',
+      '1-inch ginger, grated',
+      '1 green chili, sliced',
+      '1 tsp turmeric',
+      '1 tsp ground coriander',
+      '1 cup coconut milk',
+      '1 tbsp lime juice',
+      'Fresh curry leaves',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '1 tsp cumin seeds',
+      '1 tsp dried fenugreek leaves (kasuri methi)',
+      'Salt, oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, cumin seeds, fenugreek, and salt. Knead into soft dough, rest 5 min. Roll into rounds.',
+      'Cook flatbread in a dry hot pan 1–2 min per side until puffed with char spots. Brush with oil while hot.',
+      'Sauté onion in oil until golden, about 5 min. Add garlic, ginger, and green chili, cook 1 min.',
+      'Add turmeric and coriander, toast 30 sec. Pour in coconut milk, bring to a gentle simmer.',
+      'Add prawns, cook 4–5 min until just pink and curled. Stir in lime juice and curry leaves. Season.',
+    ],
+    plating: 'Ladle curry into a wide bowl so the golden coconut broth pools beautifully around the prawns. Arrange 4–5 prawns with their tails visible above the sauce. Lay flatbread half-folded over the rim of the bowl. Finish with fresh curry leaves, a curl of lime zest, and a swirl of coconut cream on the surface for elegance.',
+  },
+  {
+    id: 'belinda',
+    contestant: 'Belinda',
+    dish: 'Smashed Burger with Flatbread, Quick Pickles & Burger Sauce',
+    emoji: '🍔',
+    tags: ['meat'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '200g ground beef, 80/20 fat ratio',
+      '2 slices cheddar or American cheese',
+      '2 tbsp mayonnaise',
+      '1 tbsp ketchup',
+      '1 tsp yellow mustard',
+      '1 tsp sweet relish',
+      '½ tsp smoked paprika',
+      '½ cucumber, very thinly sliced',
+      '¼ cup white vinegar',
+      '1 tsp sugar',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      'Butter lettuce leaves',
+      'Salt, pepper, oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt. Knead briefly, rest 5 min. Roll two rounds. Cook in hot pan 1–2 min per side.',
+      'Combine cucumber, vinegar, sugar, and salt. Rest 10 min — they will soften and pickle quickly.',
+      'Mix mayo, ketchup, mustard, relish, and smoked paprika into burger sauce.',
+      'Divide beef into two balls — do not press yet. Heat pan to very high. Add ball, immediately smash flat with a heavy spatula. Season with salt. Cook 2–3 min undisturbed until edges are craggy and brown. Flip, add cheese, cook 1 more min.',
+      'Assemble: flatbread → sauce → lettuce → patty → pickles → more sauce → top flatbread.',
+    ],
+    plating: 'Press the assembled burger gently and slice in half on the diagonal. Place both halves facing up, leaning slightly apart so the cross-section of layers is visible. Serve quick pickles in a small pile on the side. A pot of extra burger sauce for dipping and a few crisps alongside keeps the casual street food energy.',
+  },
+  {
+    id: 'vinnie',
+    contestant: 'Vinnie',
+    dish: 'Spiced Lamb Koftas with Tzatziki & Smoked Cheddar Flatbread',
+    emoji: '🍢',
+    tags: ['meat'],
+    carb: 'Smoked Cheddar Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '300g ground lamb',
+      '1 onion, grated',
+      '2 garlic cloves, minced',
+      '1 tsp ground cumin',
+      '1 tsp ground coriander',
+      '1 tsp smoked paprika',
+      '1 tbsp flat-leaf parsley, finely chopped',
+      '50g smoked cheddar, grated',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '½ cup Greek yogurt (tzatziki)',
+      '½ cucumber, grated and squeezed dry',
+      '1 garlic clove, minced (tzatziki)',
+      '1 tbsp lemon juice',
+      '1 cup rocket',
+      '¼ cup walnuts, toasted',
+      '¼ cup red grapes, halved',
+      '1 tsp balsamic vinegar',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt into dough. Flatten, scatter cheddar in center, fold over and roll out again. Cook in hot pan 1–2 min per side.',
+      'Combine lamb, grated onion, garlic, cumin, coriander, paprika, parsley, salt, and pepper. Mix well with hands.',
+      'Shape into small oval patties. Pan-fry in oil over medium-high 3–4 min per side until crusted and cooked through.',
+      'Mix yogurt, squeezed cucumber, garlic, lemon juice, and salt. Chill until serving.',
+      'Toss rocket, walnuts, and grapes with olive oil and balsamic.',
+    ],
+    plating: 'Tear flatbread and lay across one side of a wide plate. Smear a generous spoonful of tzatziki on the flatbread and another pool on the bare plate. Arrange 3–4 koftas leaning against each other. Pile the rocket salad casually next to them. Drizzle olive oil over everything and dust tzatziki with a pinch of smoked paprika.',
+  },
+  {
+    id: 'emily',
+    contestant: 'Emily',
+    dish: 'Garlic Prawns with Oregano Flatbread',
+    emoji: '🍤',
+    tags: ['seafood'],
+    carb: 'Oregano Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '300g prawns, peeled and deveined',
+      '3 garlic cloves, minced',
+      '1 tbsp soy sauce',
+      '1 tsp chili flakes',
+      '1 tbsp butter',
+      '1 tbsp lemon juice',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '1 tsp dried oregano',
+      'Salt, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, oregano, and salt. Roll out, cook in a hot dry pan 1–2 min per side until golden with char spots.',
+      'Heat butter and a splash of olive oil in a wide pan over medium heat.',
+      'Add minced garlic, sauté 30 sec until fragrant — do not brown.',
+      'Add prawns in a single layer. Cook 1–2 min per side until pink and just curled.',
+      'Remove from heat, add soy sauce, chili flakes, and lemon juice. Toss to coat.',
+    ],
+    plating: 'Lay flatbread flat on a plate or wooden board as the base. Arrange prawns directly on top with tails pointing outward like a fan. Spoon the garlic butter pan sauce generously over. Finish with lemon zest, extra chili flakes, and fresh parsley. Serve with a lemon wedge — the flatbread soaks up all the sauce as people eat.',
+  },
+  {
+    id: 'lydia',
+    contestant: 'Lydia',
+    dish: 'Tagliata Beef Salad on Flatbread',
+    emoji: '🥩',
+    tags: ['meat'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '200g sirloin or ribeye steak',
+      '1 sprig fresh rosemary, finely chopped',
+      '1 cup wild rocket (arugula)',
+      '½ cup cherry tomatoes, halved',
+      '1 tbsp balsamic glaze',
+      'Shaved parmesan to finish',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt. Roll out, cook in hot pan 1–2 min per side.',
+      'Pat steak dry. Rub with olive oil, salt, pepper, and rosemary.',
+      'Sear in a very hot pan 2–3 min per side for medium-rare. Rest 5 min — this is essential.',
+      'Slice steak thinly against the grain on an angle.',
+      'Toss rocket and cherry tomatoes with a splash of olive oil and a pinch of salt.',
+    ],
+    plating: 'Lay the flatbread as a base on a wooden board. Pile rocket salad across the flatbread. Shingle sliced beef on top, overlapping at an angle so the pink interior is visible. Zigzag balsamic glaze over the beef. Scatter shaved parmesan and finish with cracked black pepper and a final drizzle of your best olive oil.',
+  },
+  {
+    id: 'grace',
+    contestant: 'Grace',
+    dish: 'Steak & Caramelized Onions with Horseradish Labneh & Flatbread',
+    emoji: '🥩',
+    tags: ['meat'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '200g sirloin steak',
+      '1 large onion, thinly sliced',
+      '½ cup labneh or thick strained yogurt',
+      '1 tbsp prepared horseradish',
+      '1 tsp lemon juice',
+      '1 tsp honey',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      'Fresh thyme',
+      'Salt, pepper, butter, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt. Rest 5 min, roll out, cook in hot pan 1–2 min per side.',
+      'Caramelize onions slowly in butter and oil with salt and thyme over medium heat, 10–12 min, stirring often until deep golden.',
+      'Sear steak in very hot pan 2–3 min per side. Rest 5 min, then slice.',
+      'Mix labneh with horseradish, lemon juice, honey, and a pinch of salt.',
+      'Taste and adjust — it should be creamy, sharp, and just slightly sweet.',
+    ],
+    plating: 'Spread a generous swoop of horseradish labneh across the center of the plate. Pile caramelized onions over and around it. Fan sliced steak on top of the onions. Lean torn flatbread against the steak. Finish with fresh thyme sprigs, cracked black pepper, and a drizzle of olive oil. The white labneh, golden onions, and pink steak create a naturally beautiful color contrast.',
+  },
+  {
+    id: 'lucy',
+    contestant: 'Lucy',
+    dish: 'Fakeaway Beef & Mushroom Noodles',
+    emoji: '🍜',
+    tags: ['meat'],
+    carb: 'Hand-Made Rice Noodles',
+    verdict: 'top',
+    ingredients: [
+      '200g beef (flank or sirloin), thinly sliced',
+      '1 tbsp cornstarch',
+      '1 tbsp soy sauce (marinade)',
+      '100g rice flour',
+      '50g tapioca flour',
+      '100g shiitake or oyster mushrooms, sliced',
+      '1 tbsp oyster sauce',
+      '2 tbsp soy sauce',
+      '1 tbsp honey',
+      '1 tbsp rice vinegar',
+      '1 tsp sesame oil',
+      '1 tsp chili flakes',
+      'Spring onions, sesame seeds to serve',
+      'Neutral oil',
+    ],
+    steps: [
+      'Mix rice flour, tapioca flour, salt, 1 tbsp oil, and ½ cup boiling water. Knead smooth. Cut into strips. Boil 2–3 min until they float. Drain, toss in sesame oil.',
+      'Marinate beef in soy sauce 5 min. Dredge in cornstarch, shake off excess.',
+      'Fry beef in hot oil in a single layer — no stirring for the first 2 min. Flip, cook 1 min more until deeply crispy. Drain on paper.',
+      'Sauté mushrooms until golden. Add oyster sauce and sesame oil, toss to coat.',
+      'Whisk soy sauce, honey, rice vinegar, chili, and sesame oil into sauce. Toss warm noodles through sauce.',
+    ],
+    plating: 'Twirl dressed noodles into a tall nest in a deep bowl. Lean crispy beef slices against the noodles on one side. Spoon glossy mushrooms on the other side. Pour remaining sauce around the base. Finish with sliced spring onions, a sprinkle of sesame seeds, and a small red chili on top for height. Serve immediately while the beef is still crispy.',
+  },
+  {
+    id: 'min',
+    contestant: 'Min',
+    dish: 'Malaysian Mamak-Style Prawn Curry with Flatbread',
+    emoji: '🍛',
+    tags: ['seafood'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '300g prawns, peeled and deveined',
+      '1 onion, thinly sliced',
+      '2 garlic cloves, minced',
+      '1-inch ginger, grated',
+      '1 tbsp Malaysian-style curry powder',
+      '1 tsp turmeric',
+      '1 cup coconut milk',
+      '1 tbsp fish sauce',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      'Fresh cilantro, lime to serve',
+      'Oil, salt',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt into a dough. Rest 5 min, roll out, cook in hot pan 1–2 min per side.',
+      'Heat oil over medium. Sauté onion until golden, about 5 min.',
+      'Add garlic and ginger, cook 1 min. Add curry powder and turmeric, toast 30 sec until very fragrant.',
+      'Pour in coconut milk, bring to a gentle simmer. Cook sauce 3 min.',
+      'Add prawns, simmer 4–5 min until just cooked. Finish with fish sauce and a squeeze of lime.',
+    ],
+    plating: 'Pour curry into a wide bowl so the orange-gold sauce is the hero. Nestle prawns in the center with tails visible above the surface. Fold flatbread into a triangle and rest it on the rim of the bowl. Finish with a handful of fresh cilantro, a wedge of lime, and a swirl of coconut cream on the surface.',
+  },
+  {
+    id: 'bella',
+    contestant: 'Bella',
+    dish: 'Caramelized Fennel & Cherry Tomato Flatbread Pizza',
+    emoji: '🍕',
+    tags: ['veg'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '½ cup goat cheese, softened',
+      '1 tbsp cream cheese',
+      '1 fennel bulb, very thinly sliced',
+      '1 cup cherry tomatoes, halved',
+      '1 tbsp honey',
+      '1 tbsp olive oil',
+      '1 tsp red wine vinegar',
+      'Fresh basil or tarragon',
+      'Salt, pepper, chili flakes',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt. Roll into a thin flatbread. Cook in hot pan 1–2 min per side until charred and cooked through.',
+      'Beat goat cheese with cream cheese and a pinch of salt until smooth and spreadable.',
+      'Cook fennel in olive oil and honey over medium-high 6–7 min, tossing occasionally, until golden and soft. Add cherry tomatoes the last 2 min to just blister.',
+      'Add red wine vinegar to the pan, toss, season.',
+      'Spread whipped goat cheese over warm flatbread. Top with caramelized fennel and blistered tomatoes.',
+    ],
+    plating: 'Keep the flatbread pizza whole and rustic on a board — no slicing needed. Make sure white goat cheese peeks out around the edges of the topping. Scatter fresh basil or tarragon across the top. A drizzle of honey, a crack of black pepper, and a pinch of chili flakes finishes it. The char on the flatbread edge and jewel-toned tomatoes make this very Instagram-friendly.',
+  },
+  {
+    id: 'olaolu',
+    contestant: 'Olaolu',
+    dish: 'Lamb Koftas with Tzatziki & Flatbread',
+    emoji: '🍢',
+    tags: ['meat'],
+    carb: 'Yogurt Flatbread',
+    verdict: 'good',
+    ingredients: [
+      '300g ground lamb',
+      '1 onion, grated',
+      '2 garlic cloves, minced',
+      '1 tsp ground cumin',
+      '1 tsp ground coriander',
+      '1 tbsp fresh mint, chopped',
+      '200g self-raising flour',
+      '180g Greek yogurt',
+      '½ cup Greek yogurt (tzatziki)',
+      '½ cucumber, grated and squeezed dry',
+      '1 garlic clove, minced',
+      '1 tbsp lemon juice',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Mix flour, yogurt, and salt. Knead lightly, rest 5 min. Roll out, cook in hot pan 1–2 min per side.',
+      'Combine lamb, grated onion, garlic, cumin, coriander, mint, salt, and pepper. Mix well.',
+      'Shape into small oval patties or mold around skewers.',
+      'Pan-fry in oil over medium-high 3–4 min per side until crusted and cooked through.',
+      'Mix yogurt, squeezed cucumber, garlic, lemon juice, and salt. Chill until needed.',
+    ],
+    plating: 'Tear flatbread in half and overlap both pieces on one side of the plate. Pool tzatziki generously beside it. Arrange koftas in a line leaning over the flatbread. Drizzle olive oil over the tzatziki. Scatter fresh mint leaves, a pinch of sumac, and a few thin cucumber rounds on top for freshness and color.',
+  },
+];
+
+// ── FILTER & RENDER ──
+let activeFilter = 'all';
+
+function buildFilters() {
+  const tagSet = new Set();
+  RECIPES.forEach(r => r.tags.forEach(t => tagSet.add(t)));
+  const labelMap = { seafood:'🦐 Seafood', meat:'🥩 Meat', veg:'🥦 Veg', breakfast:'🍳 Breakfast' };
+  const pills = [{ key:'all', label:'All' }];
+  tagSet.forEach(t => pills.push({ key:t, label: labelMap[t]||t }));
+  if (RECIPES.some(r => r.verdict === 'top')) pills.push({ key:'top', label:'⭐ Top dishes' });
+
+  document.getElementById('filterStrip').innerHTML = pills.map(p =>
+    `<button class="filter-pill${p.key==='all'?' active':''}" onclick="setFilter('${p.key}',this)">${p.label}</button>`
+  ).join('');
+}
+
+function setFilter(key, btn) {
+  activeFilter = key;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const list = activeFilter === 'all' ? RECIPES
+    : activeFilter === 'top' ? RECIPES.filter(r => r.verdict === 'top')
+    : RECIPES.filter(r => r.tags.includes(activeFilter));
+
+  document.getElementById('recipeBadge').textContent = list.length + ' recipes';
+
+  document.getElementById('recipeGrid').innerHTML = list.length ? list.map(r => `
+    <div class="recipe-card" id="card-${r.id}" onclick="toggle('${r.id}')">
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-emoji">${r.emoji}</div>
+          <div>
+            <div class="card-contestant">${r.contestant}</div>
+            <div class="card-title">${r.dish}</div>
+          </div>
+        </div>
+        <div class="card-tags">
+          ${r.verdict==='top' ? '<span class="tag tag-top">⭐ Top dish</span>' : ''}
+          <span class="tag tag-carb">${r.carb}</span>
+          ${r.tags.map(t=>`<span class="tag tag-default">${t}</span>`).join('')}
+        </div>
+        <div class="expand-row"><span>View recipe</span><span class="expand-arrow">↓</span></div>
+      </div>
+      <div class="card-detail" id="detail-${r.id}">
+        <div class="section-label">Ingredients</div>
+        <ul class="ingredients-list">${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <div class="section-label">Method</div>
+        <ol class="steps-list">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        <div class="section-label">Plating</div>
+        <div class="plating-box"><strong>🍽 How to plate it</strong>${r.plating}</div>
+      </div>
+    </div>`).join('')
+  : '<div class="empty">No recipes for this filter.</div>';
+}
+
+function toggle(id) {
+  document.getElementById('card-'+id).classList.toggle('expanded');
+  document.getElementById('detail-'+id).classList.toggle('open');
+}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>

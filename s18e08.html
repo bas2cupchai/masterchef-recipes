@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S18 E8 — Ultimate Breakfast · MasterChef AU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-btn" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Episodes
+    </a>
+    <div class="header-text">
+      <div class="site-title">Season 18 · Episode 8</div>
+      <div class="site-subtitle">60-Minute Ultimate Breakfast Challenge</div>
+    </div>
+    <div class="header-badge" id="recipeBadge">8 recipes</div>
+  </div>
+  <div class="filter-strip" id="filterStrip"></div>
+</header>
+
+<main id="recipeGrid"></main>
+
+<footer>Made with ☕ · MasterChef Australia Recipes</footer>
+
+<script>
+const RECIPES = [
+  {
+    id: 'aaron',
+    contestant: 'Aaron',
+    dish: 'Fish Congee with Risotto Rice & Poached Snapper',
+    emoji: '🥣',
+    tags: ['seafood', 'breakfast'],
+    carb: 'Risotto Rice Congee',
+    verdict: 'top',
+    ingredients: [
+      '1 cup risotto rice (Arborio or Carnaroli)',
+      '4 cups chicken or fish stock',
+      '1 fillet snapper or barramundi',
+      '1 tbsp bonito flakes',
+      '1 tbsp dried shiitake mushrooms, soaked and sliced',
+      '1-inch ginger, julienned',
+      '2 garlic cloves, minced',
+      '1 shallot, finely diced',
+      '1 tbsp soy sauce',
+      '1 tsp sesame oil',
+      '1 green onion, sliced',
+      'Chili oil for drizzling',
+      'Crispy shallots for garnish',
+      'Fresh cilantro, chopped',
+    ],
+    steps: [
+      'Heat stock in a pot. Add bonito flakes, shiitake mushrooms, ginger, garlic, and shallot. Simmer 10 min to infuse. Strain and return stock to pot.',
+      'Add risotto rice to the infused stock. Simmer on low heat, stirring occasionally, 30–40 min until rice breaks down into a porridge consistency. Add more stock as needed.',
+      'In a separate pan, gently poach the fish fillet in a little stock or water for 5–7 min until just flaky. Remove and set aside.',
+      'Stir soy sauce and sesame oil into the congee. Taste and adjust seasoning.',
+      'Ladle congee into bowls. Top with poached fish, drizzle with chili oil, and finish with crispy shallots, green onion, and cilantro.',
+    ],
+    plating: 'Serve in a deep bowl — the congee should be loose and flowing, not stiff. Lay the poached fish fillet gently in the center, keeping it in one piece. Drizzle chili oil in a spiral around the fish. Pile crispy shallots on top for height, then scatter sliced green onion and cilantro. A few drops of sesame oil around the edge of the bowl adds gloss and fragrance.',
+  },
+  {
+    id: 'kanuka',
+    contestant: 'Kanuka',
+    dish: 'South Indian Utappam with Coconut Chutney, Tomato Chutney & Sambar',
+    emoji: '🫓',
+    tags: ['veg', 'breakfast'],
+    carb: 'Lentil & Rice Utappam',
+    verdict: 'top',
+    ingredients: [
+      '1 cup rice flour',
+      '½ cup urad dal (black gram), soaked',
+      '½ cup semolina (sooji/rava)',
+      '1 small potato, grated (quick-ferment hack)',
+      '1 tsp cumin seeds',
+      'Toppings: finely chopped onion, tomato, green chili, cilantro',
+      '1 cup grated coconut (fresh or frozen)',
+      '2 tbsp roasted chana dal',
+      '1 green chili',
+      '1 tsp mustard seeds + curry leaves (tempering)',
+      '2 tomatoes, chopped',
+      '1 onion, chopped',
+      '1 tsp tamarind paste',
+      '1 tsp jaggery or sugar',
+      '½ cup toor dal (pigeon peas), cooked',
+      '1 cup mixed vegetables (carrot, eggplant)',
+      '1 tsp sambar powder',
+      '1 tsp turmeric',
+      'Salt, oil',
+    ],
+    steps: [
+      'Blend rice flour, urad dal, semolina, grated potato, cumin, and salt into a smooth batter. Rest 10 min — the potato starch mimics fermentation quickly.',
+      'Heat a non-stick pan, pour a ladle of batter, spread into a thick round pancake. Scatter onion, tomato, and green chili on top. Cook 3–4 min per side until golden.',
+      'Coconut chutney: blend coconut, chana dal, green chili, ginger, cumin, and salt. Temper with mustard seeds, curry leaves, and dried red chili in hot oil and pour over.',
+      'Tomato chutney: sauté mustard seeds, urad dal, and red chilies. Add onion, tomato, tamarind, jaggery, and salt. Cook until thick and jammy.',
+      'Sambar: simmer cooked toor dal and vegetables with turmeric and sambar powder. Temper with mustard seeds, curry leaves, and a pinch of asafoetida.',
+    ],
+    plating: 'Stack 2–3 utappams slightly offset on a large plate so the toppings on each are visible. Serve the two chutneys and sambar in small individual bowls arranged around the pancakes — coconut chutney white, tomato chutney deep red, sambar golden. The color contrast is the story. Finish with fresh cilantro sprigs and a few whole curry leaves scattered on the plate.',
+  },
+  {
+    id: 'alita',
+    contestant: 'Alita',
+    dish: "Kachanga (Peruvian Fried Bread) with Tahini Yogurt, Chiso & 'Nduja Compound Butter",
+    emoji: '🍳',
+    tags: ['meat', 'breakfast'],
+    carb: 'Kachanga Fried Bread',
+    verdict: 'top',
+    ingredients: [
+      '2 cups all-purpose flour',
+      '1 tsp baking powder',
+      '1 tsp salt',
+      '½ cup water',
+      '¼ cup olive oil',
+      '1 egg for egg wash',
+      '2 eggs, poached',
+      '½ cup cherry tomatoes, halved',
+      '½ cup Greek yogurt',
+      '1 tbsp tahini',
+      '1 tbsp lemon juice',
+      "1 tbsp 'nduja (spicy Calabrian chili paste)",
+      '1 tbsp chiso paste (or gochujang)',
+      '1 tbsp butter, softened',
+      'Microgreens or fresh herbs for garnish',
+    ],
+    steps: [
+      'Mix flour, baking powder, salt, water, and 2 tbsp olive oil into a dough. Knead 5 min, rest 10 min.',
+      'Roll dough into a thin rectangle, brush with egg wash, and cut into small squares.',
+      'Heat oil in a pan. Fry squares 2–3 min per side until golden, puffed, and crispy. Drain on paper towel.',
+      "Mix softened butter with 'nduja and chiso paste until fully combined.",
+      'Mix tahini, Greek yogurt, and lemon juice. Spread on a plate. Layer kachanga on top. Add poached eggs, cherry tomatoes, and compound butter. Garnish with microgreens.',
+    ],
+    plating: "Smear tahini yogurt across the plate as the base. Stack 3–4 kachanga squares in a loose tower, leaning against each other. Perch the poached egg on top — it should look abundant and ready to spill. Scatter cherry tomatoes around the base. Place a generous curl of 'nduja compound butter on the highest square so it melts down the sides. Finish with microgreens and cracked black pepper.",
+  },
+  {
+    id: 'dot',
+    contestant: 'Dot',
+    dish: 'Turkish Eggs with Spiced Lamb, Herb Labneh & Filo Tiara',
+    emoji: '🥚',
+    tags: ['meat', 'breakfast'],
+    carb: 'Filo Pastry',
+    verdict: 'top',
+    ingredients: [
+      '200g ground lamb',
+      '1 tsp cumin',
+      '1 tsp ground coriander',
+      '1 tsp smoked paprika',
+      '1 garlic clove, minced',
+      '1 cup Greek yogurt, thick and strained',
+      '1 tbsp fresh dill, chopped',
+      '1 tbsp fresh mint, chopped',
+      '1 tsp lemon zest',
+      '4 sheets filo pastry',
+      '2 tbsp melted butter',
+      'Sesame seeds',
+      '2 eggs, poached',
+      'Pomegranate seeds',
+      'Fresh dill and mint to finish',
+      'Salt, pepper, olive oil',
+    ],
+    steps: [
+      'Cook lamb with cumin, coriander, paprika, garlic, salt, and pepper in olive oil over medium heat 8–10 min until brown and jammy.',
+      'Mix strained yogurt with dill, mint, lemon zest, and salt into herb labneh. Spread thickly on a plate.',
+      'Layer filo sheets, brushing each with melted butter. Shape into a crown — fold into a ruffled ring or use a cookie cutter for clean edges. Sprinkle with sesame seeds.',
+      'Bake filo at 180°C for 10–12 min until deeply golden and shattering-crisp.',
+      'Poach eggs 3 min in simmering water with a splash of vinegar. Assemble over the labneh.',
+    ],
+    plating: 'Spread herb labneh generously across the plate like a white canvas. Spoon spiced lamb in the center, pressing it slightly into the labneh. Place a poached egg on top of the lamb. Lean the filo tiara crown against the egg for height — it should frame the egg dramatically. Scatter pomegranate seeds across the labneh and finish with fresh dill and mint sprigs.',
+  },
+  {
+    id: 'jackie',
+    contestant: 'Jackie',
+    dish: 'Mille Crepe Cake with Kaya Custard',
+    emoji: '🥞',
+    tags: ['veg', 'breakfast'],
+    carb: 'Crepe Stack',
+    verdict: 'good',
+    ingredients: [
+      '2 cups all-purpose flour',
+      '3 eggs',
+      '2 cups milk',
+      '2 tbsp melted butter',
+      '1 tbsp sugar',
+      'Pinch of salt',
+      '1 cup coconut milk',
+      '3 egg yolks',
+      '¼ cup sugar',
+      '2 tbsp kaya jam (or pandan + coconut jam)',
+      '1 tsp vanilla extract',
+      'Powdered sugar to finish',
+    ],
+    steps: [
+      'Whisk flour, eggs, milk, melted butter, sugar, and salt into a smooth thin batter. Rest 15 min.',
+      'Cook thin crepes in a lightly buttered non-stick pan, swirling quickly to spread. Stack to cool — aim for 20–25 crepes.',
+      'Whisk egg yolks, sugar, and coconut milk in a saucepan over low heat, stirring constantly, until thickened into a custard.',
+      'Remove from heat, stir in kaya jam and vanilla. Cool completely — spread it cold or it will slide.',
+      'Layer crepes with a thin spread of kaya custard between each. Chill assembled cake 1 hour before serving. Dust with powdered sugar.',
+    ],
+    plating: 'Slice the chilled crepe cake cleanly with a sharp knife — the layered cross-section is the showstopper. Place one slice upright on the plate so the layers face the viewer. Dust with powdered sugar. A small pool of extra kaya custard alongside and a few edible flowers or mint leaves on top keeps it elegant and light.',
+  },
+  {
+    id: 'casper',
+    contestant: 'Casper',
+    dish: 'Korean Fried Chicken & Kimchi Waffles with Gochujang Honey Butter',
+    emoji: '🍗',
+    tags: ['meat', 'breakfast'],
+    carb: 'Kimchi Waffles',
+    verdict: 'good',
+    ingredients: [
+      '300g chicken thighs, diced',
+      '1 cup buttermilk (marinade)',
+      '1 cup flour for dredging',
+      '1 tsp smoked paprika',
+      '1 tsp garlic powder',
+      'Oil for frying',
+      '2 cups all-purpose flour (waffles)',
+      '1 tbsp baking powder',
+      '1 egg',
+      '1½ cups buttermilk (waffles)',
+      '¼ cup melted butter',
+      '½ cup kimchi, chopped',
+      '2 tbsp kimchi juice',
+      '2 tbsp gochujang',
+      '2 tbsp honey',
+      '2 tbsp butter, softened',
+    ],
+    steps: [
+      'Marinate chicken in buttermilk at least 30 min. Dredge in flour mixed with paprika and garlic powder. Deep-fry until golden. For extra crunch, double-fry: first at 160°C, rest, then again at 180°C.',
+      'Mix flour, baking powder, salt, egg, buttermilk, melted butter, and kimchi juice. Fold in chopped kimchi.',
+      'Cook in a hot waffle iron until deeply golden and crispy.',
+      'Mix gochujang, honey, and softened butter until smooth and glossy.',
+      'Place waffle on plate, stack fried chicken on top, drizzle gochujang honey butter generously.',
+    ],
+    plating: 'Place the waffle flat on the plate as the base. Stack 3–4 pieces of fried chicken on top, overlapping so height builds. Drizzle gochujang honey butter liberally — let it pool around the base. Finish with sliced spring onions and sesame seeds on the chicken. The contrast of golden waffle, dark crispy chicken, and glossy red sauce is highly visual and very shareable.',
+  },
+  {
+    id: 'vinnie',
+    contestant: 'Vinnie',
+    dish: 'Eggs Benedict with Noki Hash Brown & Pancetta Hollandaise',
+    emoji: '🍳',
+    tags: ['meat', 'breakfast'],
+    carb: 'Noki Hash Brown',
+    verdict: 'good',
+    ingredients: [
+      '2 medium potatoes, grated',
+      '1 serve gnocchi (noki), cooked and mashed',
+      '1 egg for binding',
+      '2 tbsp plain flour',
+      '2 eggs for poaching',
+      '1 tbsp white vinegar',
+      '2 egg yolks',
+      '1 tbsp lemon juice',
+      '½ cup unsalted butter, melted',
+      '50g pancetta, diced and crisped',
+      '½ fennel bulb, thinly sliced',
+      '¼ cup white vinegar (pickle)',
+      '1 tbsp sugar',
+      'Salt, pepper, oil',
+    ],
+    steps: [
+      'Combine grated potato, mashed gnocchi, egg, flour, salt, and pepper. Press into a patty. Pan-fry in oil 3–4 min per side until deeply golden and crispy.',
+      'Slice fennel thinly, mix with white vinegar, sugar, and salt. Rest 10 min to quick-pickle.',
+      'Crisp pancetta in a dry pan until crunchy. Set aside.',
+      'Whisk egg yolks and lemon juice over a double boiler until pale and thickened. Slowly stream in melted butter, whisking constantly. Fold in crisped pancetta. Season.',
+      'Poach eggs in simmering water with a splash of vinegar for 3 min. Assemble: hash brown → poached egg → hollandaise → pickled fennel on top.',
+    ],
+    plating: 'Set the noki hash brown as the solid, golden base. Place the poached egg directly on top, centered. Spoon hollandaise generously over the egg so it cascades down the sides. Pile pickled fennel on top of the hollandaise for height, brightness, and acidity. A few fronds of fresh dill and cracked black pepper finish the dish.',
+  },
+  {
+    id: 'emily',
+    contestant: 'Emily',
+    dish: 'Bak Kut Teh (Herbal Pork Bone Tea Soup)',
+    emoji: '🍲',
+    tags: ['meat', 'breakfast'],
+    carb: 'Steamed Rice',
+    verdict: 'good',
+    ingredients: [
+      '500g pork ribs',
+      '4 cups water or pork stock',
+      '2 tbsp bak kut teh spice mix (or star anise, cinnamon, cloves)',
+      '2 garlic cloves, smashed',
+      '1-inch ginger, sliced',
+      '1 tbsp light soy sauce',
+      '1 tbsp dark soy sauce',
+      '1 tsp sugar',
+      'Firm tofu, cubed (optional)',
+      '100g shiitake or enoki mushrooms',
+      '2 green onions, chopped',
+      'Steamed white rice to serve',
+      'Salt to taste',
+    ],
+    steps: [
+      'Blanch pork ribs in boiling water for 3 min to remove impurities. Drain and rinse.',
+      'Bring fresh water or stock to a boil. Add pork ribs, spice mix, garlic, ginger, both soy sauces, and sugar.',
+      'Simmer on low heat 45–60 min until pork is tender and falling off the bone. Shortcut: pressure cooker on high for 20 min.',
+      'Add tofu and mushrooms in the last 10 min.',
+      'Ladle into deep bowls and garnish with sliced green onions.',
+    ],
+    plating: "Serve in a deep clay pot or dark ceramic bowl — the dark broth against a dark vessel looks dramatic and intentional. Arrange 2–3 pork ribs so the bones are visible above the broth. Place tofu and mushrooms around the ribs. Scatter spring onions across the surface. Serve steamed rice in a small separate bowl alongside with chopsticks. A small saucer of dark soy sauce and sliced chili for dipping completes the spread.",
+  },
+];
+
+let activeFilter = 'all';
+
+function buildFilters() {
+  const tagSet = new Set();
+  RECIPES.forEach(r => r.tags.forEach(t => tagSet.add(t)));
+  const labelMap = { seafood:'🦐 Seafood', meat:'🥩 Meat', veg:'🥦 Veg', breakfast:'🍳 Breakfast' };
+  const pills = [{ key:'all', label:'All' }];
+  tagSet.forEach(t => pills.push({ key:t, label: labelMap[t]||t }));
+  if (RECIPES.some(r => r.verdict === 'top')) pills.push({ key:'top', label:'⭐ Top dishes' });
+
+  document.getElementById('filterStrip').innerHTML = pills.map(p =>
+    `<button class="filter-pill${p.key==='all'?' active':''}" onclick="setFilter('${p.key}',this)">${p.label}</button>`
+  ).join('');
+}
+
+function setFilter(key, btn) {
+  activeFilter = key;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const list = activeFilter === 'all' ? RECIPES
+    : activeFilter === 'top' ? RECIPES.filter(r => r.verdict === 'top')
+    : RECIPES.filter(r => r.tags.includes(activeFilter));
+
+  document.getElementById('recipeBadge').textContent = list.length + ' recipes';
+
+  document.getElementById('recipeGrid').innerHTML = list.length ? list.map(r => `
+    <div class="recipe-card" id="card-${r.id}" onclick="toggle('${r.id}')">
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-emoji">${r.emoji}</div>
+          <div>
+            <div class="card-contestant">${r.contestant}</div>
+            <div class="card-title">${r.dish}</div>
+          </div>
+        </div>
+        <div class="card-tags">
+          ${r.verdict==='top' ? '<span class="tag tag-top">⭐ Top dish</span>' : ''}
+          <span class="tag tag-carb">${r.carb}</span>
+          ${r.tags.map(t=>`<span class="tag tag-default">${t}</span>`).join('')}
+        </div>
+        <div class="expand-row"><span>View recipe</span><span class="expand-arrow">↓</span></div>
+      </div>
+      <div class="card-detail" id="detail-${r.id}">
+        <div class="section-label">Ingredients</div>
+        <ul class="ingredients-list">${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <div class="section-label">Method</div>
+        <ol class="steps-list">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        <div class="section-label">Plating</div>
+        <div class="plating-box"><strong>🍽 How to plate it</strong>${r.plating}</div>
+      </div>
+    </div>`).join('')
+  : '<div class="empty">No recipes for this filter.</div>';
+}
+
+function toggle(id) {
+  document.getElementById('card-'+id).classList.toggle('expanded');
+  document.getElementById('detail-'+id).classList.toggle('open');
+}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
